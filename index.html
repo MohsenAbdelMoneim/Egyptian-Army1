@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Military Life Tracker — لوحة متابعة الخدمة العسكرية">
+  <title>Military Life Tracker | متتبع الحياة العسكرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <span class="logo-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      <div class="logo-text">
+        <strong>Military Life Tracker</strong>
+        <small>متتبع الخدمة العسكرية</small>
+      </div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <button class="nav-btn active" data-target="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-btn" data-target="leaves">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>الإجازات</span>
+      </button>
+      <button class="nav-btn" data-target="journal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>سجل الخدمة</span>
+      </button>
+      <button class="nav-btn" data-target="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>
+        <span>المهام</span>
+      </button>
+      <button class="nav-btn" data-target="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        <span>التقويم</span>
+      </button>
+      <button class="nav-btn" data-target="timeline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
+        <span>المحطات</span>
+      </button>
+      <button class="nav-btn" data-target="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="pulse-dot"></span>
+      <div>
+        <strong>الخدمة جارية</strong>
+        <small>البيانات محفوظة محليًا</small>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim hidden" id="scrim"></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h2 id="pageTitle">الرئيسية</h2>
+        <p id="todayLine"></p>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="تبديل المظهر"></button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="page active" id="page-dashboard">
+        <div class="card countdown-card reveal">
+          <div class="card-head">
+            <div class="card-head-title">
+              <span class="head-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
+              </span>
+              <h3>العد التنازلي للتسريح</h3>
+            </div>
+            <span class="chip" id="cdStateChip">—</span>
+          </div>
+
+          <div class="countdown" id="countdown">
+            <div class="cd-box"><span class="cd-num" id="cdDays">--</span><label>يوم</label></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-box"><span class="cd-num" id="cdHours">--</span><label>ساعة</label></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-box"><span class="cd-num" id="cdMins">--</span><label>دقيقة</label></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-box"><span class="cd-num" id="cdSecs">--</span><label>ثانية</label></div>
+          </div>
+
+          <p class="cd-date">تاريخ التسريح المتوقع: <b id="cdDate">—</b></p>
+          <p class="cd-note hidden" id="cdNote"></p>
+
+          <div id="progressWrap">
+            <div class="progress-info">
+              <span>نسبة الإنجاز في الخدمة</span>
+              <b id="progPct">0%</b>
+            </div>
+            <div class="progress"><div class="progress-fill" id="progFill"></div></div>
+            <div class="progress-meta">
+              <span id="metaPassed"></span>
+              <span id="metaLeft"></span>
+              <span id="metaTotal"></span>
+            </div>
+          </div>
+          <p class="hint hidden" id="noStartHint">
+            لم يتم تحديد تاريخ بداية الخدمة الرسمية بعد — أدخله من
+            <button class="link-btn" data-goto="settings">صفحة الإعدادات</button>
+            لعرض نسبة التقدم والمدد بدقة.
+          </p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card reveal">
+          <div class="card-head">
+            <div class="card-head-title">
+              <span class="head-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <h3>بيانات الخدمة</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-goto="settings">تعديل البيانات</button>
+          </div>
+          <div class="info-grid" id="serviceInfo"></div>
+        </div>
+      </section>
+
+      <!-- ============ LEAVES ============ -->
+      <section class="page" id="page-leaves">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3 id="leaveFormTitle">إضافة إجازة جديدة</h3></div>
+            <form id="leaveForm" novalidate>
+              <input type="hidden" id="leaveId">
+              <div class="field">
+                <label for="leaveStart">من تاريخ</label>
+                <input type="date" id="leaveStart" class="input" required>
+              </div>
+              <div class="field">
+                <label for="leaveEnd">إلى تاريخ</label>
+                <input type="date" id="leaveEnd" class="input" required>
+              </div>
+              <div class="field">
+                <label for="leaveDaysPreview">عدد الأيام (تلقائي)</label>
+                <input id="leaveDaysPreview" class="input" disabled placeholder="—">
+              </div>
+              <div class="field">
+                <label for="leaveNote">ملاحظات</label>
+                <textarea id="leaveNote" class="input" rows="2" placeholder="اختياري…"></textarea>
+              </div>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-accent" id="leaveSubmit">إضافة الإجازة</button>
+                <button type="button" class="btn btn-ghost hidden" id="leaveCancel">إلغاء التعديل</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>الإجازة القادمة</h3></div>
+            <div id="nextLeave"></div>
+            <div class="divider"></div>
+            <div class="sum-line">
+              <span>عدد الإجازات: <b id="leavesCount">0</b></span>
+              <span>إجمالي الأيام: <b id="leavesDays">0</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>سجل الإجازات</h3></div>
+          <div class="list" id="leavesList"></div>
+        </div>
+      </section>
+
+      <!-- ============ JOURNAL ============ -->
+      <section class="page" id="page-journal">
+        <div class="card">
+          <div class="card-head"><h3 id="journalFormTitle">إضافة يوم جديد للسجل</h3></div>
+          <form id="journalForm" novalidate>
+            <input type="hidden" id="journalId">
+            <div class="grid-2 gap-sm">
+              <div class="field">
+                <label for="journalDate">التاريخ</label>
+                <input type="date" id="journalDate" class="input" required>
+              </div>
+              <div class="field">
+                <label for="journalType">نوع الحدث</label>
+                <select id="journalType" class="input" required>
+                  <option value="normal">يوم عادي</option>
+                  <option value="leave">إجازة</option>
+                  <option value="training">تدريب</option>
+                  <option value="meri">عد ميري</option>
+                  <option value="transfer">انتقال</option>
+                  <option value="important">حدث مهم</option>
+                  <option value="other">أخرى</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="journalTitle">عنوان اليوم</label>
+              <input type="text" id="journalTitle" class="input" required placeholder="مثال: أول يوم في مركز التدريب">
+            </div>
+            <div class="field">
+              <label for="journalDetails">تفاصيل وملاحظات اليوم</label>
+              <textarea id="journalDetails" class="input" rows="4" placeholder="اكتب تفاصيل يومك…"></textarea>
+            </div>
+            <div class="row-actions">
+              <button type="submit" class="btn btn-accent" id="journalSubmit">حفظ في السجل</button>
+              <button type="button" class="btn btn-ghost hidden" id="journalCancel">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head controls-head">
+            <h3>اليوميات</h3>
+            <div class="controls">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="journalSearch" class="input" placeholder="بحث في اليوميات…">
+              </div>
+              <select id="journalSort" class="input select-sm">
+                <option value="desc">الأحدث أولًا</option>
+                <option value="asc">الأقدم أولًا</option>
+              </select>
+            </div>
+          </div>
+          <div class="list" id="journalList"></div>
+        </div>
+      </section>
+
+      <!-- ============ TASKS ============ -->
+      <section class="page" id="page-tasks">
+        <div class="card">
+          <div class="card-head"><h3 id="taskFormTitle">إضافة مهمة</h3></div>
+          <form id="taskForm" novalidate>
+            <input type="hidden" id="taskId">
+            <div class="field">
+              <label for="taskTitle">اسم المهمة</label>
+              <input type="text" id="taskTitle" class="input" required placeholder="مثال: تجهيز أوراق العد">
+            </div>
+            <div class="grid-2 gap-sm">
+              <div class="field">
+                <label for="taskPriority">الأولوية</label>
+                <select id="taskPriority" class="input">
+                  <option value="low">منخفضة</option>
+                  <option value="mid" selected>متوسطة</option>
+                  <option value="high">عالية</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="taskDate">تاريخ المهمة</label>
+                <input type="date" id="taskDate" class="input">
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="submit" class="btn btn-accent" id="taskSubmit">إضافة المهمة</button>
+              <button type="button" class="btn btn-ghost hidden" id="taskCancel">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head controls-head">
+            <h3>قائمة المهام</h3>
+            <div class="filters" id="taskFilters">
+              <button class="filter-btn active" data-filter="all">الكل</button>
+              <button class="filter-btn" data-filter="active">غير مكتملة</button>
+              <button class="filter-btn" data-filter="done">مكتملة</button>
+            </div>
+          </div>
+          <div class="list" id="taskList"></div>
+        </div>
+      </section>
+
+      <!-- ============ CALENDAR ============ -->
+      <section class="page" id="page-calendar">
+        <div class="card">
+          <div class="cal-head">
+            <button class="icon-btn" id="calNext" aria-label="الشهر التالي">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <h3 id="calTitle">—</h3>
+            <button class="icon-btn" id="calPrev" aria-label="الشهر السابق">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="btn btn-ghost btn-sm" id="calToday">اليوم</button>
+          </div>
+          <div class="cal-week" id="calWeek"></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="legend">
+            <span><i class="dot dot-leave"></i>إجازة</span>
+            <span><i class="dot dot-task"></i>مهمة</span>
+            <span><i class="dot dot-journal"></i>يومية</span>
+            <span><i class="dot dot-event"></i>حدث</span>
+            <span><i class="dot dot-milestone"></i>محطة</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3 id="calDetailsTitle">تفاصيل اليوم</h3></div>
+          <div id="calDetails"><div class="empty-state">اختر يومًا من التقويم لعرض تفاصيله</div></div>
+        </div>
+      </section>
+
+      <!-- ============ TIMELINE ============ -->
+      <section class="page" id="page-timeline">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-title">
+              <span class="head-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
+              </span>
+              <h3>المحطات المهمة في الخدمة</h3>
+            </div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="page" id="page-settings">
+        <div class="card">
+          <div class="card-head"><h3>بيانات الخدمة</h3></div>
+          <form id="settingsForm" novalidate>
+            <div class="grid-2 gap-sm">
+              <div class="field">
+                <label for="setWeapon">السلاح</label>
+                <input type="text" id="setWeapon" class="input" required>
+              </div>
+              <div class="field">
+                <label for="setSpecialty">التخصص</label>
+                <input type="text" id="setSpecialty" class="input" required>
+              </div>
+              <div class="field">
+                <label for="setCenter">مركز التدريب</label>
+                <input type="text" id="setCenter" class="input" required>
+              </div>
+              <div class="field">
+                <label for="setCenterDuration">مدة مركز التدريب (يوم)</label>
+                <input type="number" id="setCenterDuration" class="input" min="1" required>
+              </div>
+              <div class="field">
+                <label for="setCenterStart">تاريخ دخول مركز التدريب</label>
+                <input type="date" id="setCenterStart" class="input" required>
+              </div>
+              <div class="field">
+                <label for="setOfficialStart">بداية الخدمة الرسمية</label>
+                <input type="date" id="setOfficialStart" class="input">
+                <small class="field-hint">اتركه فارغًا إذا لم تُحدد بعد — لا يساوي تاريخ مركز التدريب</small>
+              </div>
+              <div class="field">
+                <label for="setFirstLeave">أول إجازة</label>
+                <input type="date" id="setFirstLeave" class="input">
+              </div>
+              <div class="field">
+                <label for="setFirstMeri">أول عد ميري</label>
+                <input type="date" id="setFirstMeri" class="input">
+              </div>
+              <div class="field">
+                <label for="setDischarge">تاريخ التسريح المتوقع</label>
+                <input type="date" id="setDischarge" class="input" required>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="submit" class="btn btn-accent">حفظ البيانات</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>المظهر</h3></div>
+            <div class="setting-row">
+              <div>
+                <strong>الوضع الليلي / النهاري</strong>
+                <small>تطبيق فوري وحفظ تلقائي</small>
+              </div>
+              <button class="btn btn-ghost" id="themeToggleBtn">تبديل المظهر</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>اللغة</strong>
+                <small>العربية (الوحيدة المتاحة حاليًا)</small>
+              </div>
+              <span class="chip">العربية — RTL</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>النسخ الاحتياطي</h3></div>
+            <div class="row-actions wrap">
+              <button class="btn btn-accent" id="exportBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                تصدير البيانات (JSON)
+              </button>
+              <button class="btn btn-ghost" id="importBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+                استيراد نسخة
+              </button>
+              <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+            </div>
+          </div>
+        </div>
+
+        <div class="card danger-card">
+          <div class="card-head"><h3>منطقة الخطر</h3></div>
+          <div class="setting-row">
+            <div>
+              <strong>إعادة ضبط جميع البيانات</strong>
+              <small>حذف كل الإجازات واليوميات والمهام وإرجاع البيانات الافتراضية</small>
+            </div>
+            <button class="btn btn-danger" id="resetBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              إعادة الضبط
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ MOBILE BOTTOM NAV ============ -->
+<nav class="mobile-bar" id="mobileBar">
+  <button class="m-btn active" data-target="dashboard" aria-label="الرئيسية">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/></svg>
+    <span>الرئيسية</span>
+  </button>
+  <button class="m-btn" data-target="leaves" aria-label="الإجازات">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>الإجازات</span>
+  </button>
+  <button class="m-btn" data-target="tasks" aria-label="المهام">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>
+    <span>المهام</span>
+  </button>
+  <button class="m-btn" data-target="calendar" aria-label="التقويم">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+    <span>التقويم</span>
+  </button>
+  <button class="m-btn" data-target="settings" aria-label="الإعدادات">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>الإعدادات</span>
+  </button>
+</nav>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="overlay hidden" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    </div>
+    <h3>تأكيد الإجراء</h3>
+    <p id="modalMsg"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel">إلغاء</button>
+      <button class="btn btn-danger" id="modalOk">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
